@@ -1,0 +1,226 @@
+/* Definição de Variáveis para Temas */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --nav-bg: #f8f9fa;
+    --primary-color: #007bff;
+    --error-color: #dc3545;
+}
+
+
+/* Movimento de transição */
+html {
+    scroll-behavior: smooth;
+}
+
+/* responsividade para mobile */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* responsividade para mobile */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+section{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 100px 20px;
+
+}
+
+h2{
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+footer{
+    text-align: center;
+}
+
+/* Escolha de Tema */
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --nav-bg: #1e1e1e;
+    --primary-color: #3700b3;
+}
+
+/* Estilos Gerais Basicos */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s; /* Efeito suave ao mudar de tema */
+    margin: 0;
+    padding-top: 70px; /* Evita que o menu fixo cubra o conteúdo */
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Estilo simples para mensagens de erro do formulário */
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/*  Celulares — ?768px (TABLET / MOBILE GERAL) */
+@media (max-width: 768px) {
+
+    /* Navbar fixa empilhada fica ~150px de altura. */
+    body {
+        padding-top: 150px;
+    }
+
+    /* Navbar (header) empilha em coluna */
+    .navbar,
+    header {
+        flex-direction: column;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    /* Logo reduz e quebra linha se precisar */
+    .logo {
+        font-size: 17px;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    nav {
+        margin-top: 0; /* o gap da navbar já cuida do espaçamento */
+        width: 100%;
+    }
+
+    /* Links empilhados, área de toque maior */
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+    }
+
+    nav a {
+        display: block;
+        margin: 0;            /* substituído pelo gap do .nav-links */
+        padding: 4px 8px;
+        text-align: center;
+    }
+
+    /* Botão de tema com tamanho amigável ao toque */
+    .btn-theme {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+
+    section {
+        padding: 40px 20px;   /* reduzido de 70px — o body já compensa a navbar */
+    }
+
+    p {
+        text-align: justify;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    input,
+    textarea,
+    button {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        font-family: inherit;
+    }
+
+    input,
+    textarea {
+        padding: 10px 12px;
+    }
+
+    iframe,
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+    /* 480px — Smartphone pequeno */
+@media (max-width: 480px) {
+
+    body {
+        padding-top: 160px;   /* navbar empilhada ocupa um pouco mais */
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    h2 {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    section {
+        padding: 32px 16px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/*
+    380px — Telas bem estreitas (iPhone SE etc.)
+ */
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .btn-theme {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+}
